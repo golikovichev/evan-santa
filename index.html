@@ -241,10 +241,10 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:16px;padding:16px;box-sizing:border-box;transition:opacity .7s ease}
   #intro.gone{opacity:0;pointer-events:none}
-  #intro video{display:none;width:100%;max-width:760px;aspect-ratio:16/9;background:#000;
+  #intro #flight{display:none;width:100%;max-width:760px;aspect-ratio:16/9;background:#000;
     border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
-  #intro.started video{display:block}
-  #intro.done video{display:none}
+  #intro.started #flight{display:block}
+  #intro.done #flight{display:none}
   #intro h2{margin:0;font-size:clamp(20px,5vw,30px);color:#fff;text-align:center}
   #intro.started h2{display:none}
   #intro .after{display:none;text-align:center;color:#eaf2ff;max-width:560px}
@@ -260,7 +260,7 @@
 
 <section id="intro" aria-label="Santa is flying over the town">
   <button class="skip" id="intro-skip">Skip</button>
-  <video id="flight" src="flight-hq.mp4" poster="poster.jpg" playsinline preload="auto" muted autoplay></video>
+  <video id="flight" src="flight-hq.mp4" poster="poster.jpg" playsinline muted preload="auto" style="width:100%;max-width:760px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5)"></video>
   <button class="ghost" id="intro-skip2" style="display:none">Skip ahead</button>
   <h2 id="intro-h">A letter from Santa</h2>
   <button id="intro-play">Play the flight</button>
@@ -365,7 +365,7 @@
       
     <button class="gift" data-parts="RA2DB|L7SH|YA5H|VJD9" data-title="Gift one">
       <span class="gift-title">Gift one</span>
-      <span class="gift-value">2 000 Robux</span>
+      <span class="gift-value">2 000 coins</span>
       <span class="gift-note">A small red parcel</span>
       <span class="gift-hint">Tap to open</span>
       <span class="gift-code"></span>
@@ -373,16 +373,16 @@
 
     <button class="gift" data-parts="RA2MM|9MXL|GXWE|Z5C2|N" data-title="Gift two">
       <span class="gift-title">Gift two</span>
-      <span class="gift-value">1 000 Robux</span>
+      <span class="gift-value">1 000 coins</span>
       <span class="gift-note">The one that was hiding in the sleigh</span>
       <span class="gift-hint">Tap to open</span>
       <span class="gift-code"></span>
     </button>
 
     </div>
-    <p class="step">1. Open roblox.com/redeem in a browser.</p>
-    <p class="step">2. Log in as Evan.</p>
-    <p class="step">3. Type the code, press Redeem. Ask a grown-up for the big one.</p>
+    <p class="step">1. Show this secret code to a grown-up.</p>
+    <p class="step">2. Ask them to help you add it to your favourite game.</p>
+    <p class="step">3. Keep it safe and have fun!</p>
     <button id="finish">Finish</button>
   </section>
 
@@ -601,7 +601,7 @@ var ГОЛОС_САНТЫ = "data:audio/mpeg;base64,//NkxAAAAANIAAAAAExBTUVVVVVM
       intro.classList.add("started");
       try { клип.play(); } catch(e){}
       try { ho(); } catch(e){}
-      setTimeout(function(){ if(!готово) финал(); }, 15000);
+      setTimeout(function(){ if(!готово) финал(); }, 8000);
     }
 
     if (клип){
@@ -759,7 +759,7 @@ if (againBtn) againBtn.addEventListener("click", function(){ show(0); });
   var fortunes=[
     "Santa says: you will find extra cookies today!",
     "A reindeer will be your friend forever.",
-    "Your best Roblox adventure is coming soon.",
+    "Your best game adventure is coming soon.",
     "You are on the Nice List. Twice checked!",
     "Tomorrow will be a very sparkly day."
   ];
